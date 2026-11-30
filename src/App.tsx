@@ -11,6 +11,96 @@ import { TermsPage } from './pages/TermsPage';
 import { SITE_INFO } from './data/content';
 import { MessageCircle } from 'lucide-react';
 
+
+// Page-specific SEO metadata
+const PageSEO: React.FC = () => {
+  const { pathname } = useLocation();
+
+  const seoData: Record<string, { title: string; description: string; canonical: string }> = {
+    '/': {
+      title: 'Juplu | Roasted Makhana & Healthy Snacks',
+      description: 'Discover Juplu roasted makhana snacks, made from handpicked fox nuts and blended with delicious Indian-inspired spices.',
+      canonical: 'https://www.juplu.in/'
+    },
+    '/about': {
+      title: 'About Juplu | Our Story & Mission',
+      description: 'Learn about Juplu Group, our passion for nutritious makhana snacks, traditional Indian flavours, and our journey.',
+      canonical: 'https://www.juplu.in/about'
+    },
+    '/products': {
+      title: 'Roasted Makhana Products & Flavours | Juplu',
+      description: 'Explore Juplu roasted makhana in Mirch Masala and Salt & Pepper flavours. Discover our crunchy foxnut snacks.',
+      canonical: 'https://www.juplu.in/products'
+    },
+    '/contact': {
+      title: 'Contact Juplu | Product & Wholesale Enquiries',
+      description: 'Contact the Juplu team for product information, distribution opportunities, bulk orders, and customer enquiries.',
+      canonical: 'https://www.juplu.in/contact'
+    },
+    '/privacy-policy': {
+      title: 'Privacy Policy | Juplu',
+      description: 'Read Juplu’s privacy policy to understand how information is handled when you use our website.',
+      canonical: 'https://www.juplu.in/privacy-policy'
+    },
+    '/terms-conditions': {
+      title: 'Terms & Conditions | Juplu',
+      description: 'Read the terms and conditions governing your use of the Juplu website.',
+      canonical: 'https://www.juplu.in/terms-conditions'
+    },
+    '/terms&conditions': {
+      title: 'Terms & Conditions | Juplu',
+      description: 'Read the terms and conditions governing your use of the Juplu website.',
+      canonical: 'https://www.juplu.in/terms-conditions'
+    }
+  };
+
+  useEffect(() => {
+    const page = seoData[pathname] || {
+      title: 'Page Not Found | Juplu',
+      description: 'The requested Juplu page could not be found.',
+      canonical: 'https://www.juplu.in/',
+    };
+
+    document.title = page.title;
+
+    const setMeta = (selector: string, attribute: string, key: string, content: string) => {
+      let element = document.querySelector<HTMLMetaElement>(selector);
+
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+
+      element.content = content;
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', page.description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', page.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', page.description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', page.canonical);
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = page.canonical;
+
+    if (pathname === '*' || !seoData[pathname]) {
+      setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+    } else {
+      setMeta('meta[name="robots"]', 'name', 'robots', 'index, follow');
+    }
+  }, [pathname]);
+
+  return null;
+};
+
+
 // Scroll to top automatically on route changes
 const ScrollToTopOnNavigate: React.FC = () => {
   const { pathname } = useLocation();
@@ -42,10 +132,11 @@ const NotFoundPage: React.FC = () => (
 export const App: React.FC = () => {
   return (
     <Router>
+      <PageSEO />
       <ScrollToTopOnNavigate />
       <div className="flex flex-col min-h-screen relative">
         <Navbar />
-        
+
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
