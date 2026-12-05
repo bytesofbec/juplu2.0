@@ -1,35 +1,406 @@
 backend:
   name: git-gateway
-  branch: main
+  branch: master
+
+# Enables local editing via `npx decap-server` when running on localhost (ignored in production)
+local_backend: true
+
+site_url: "https://www.juplu.in"
+display_url: "https://www.juplu.in"
+logo_url: "/img/juplu.png"
 
 media_folder: "public/img"
 public_folder: "/img"
 
 collections:
-  - name: "products"
-    label: "Products"
-    folder: "src/content/products"
+  # 1. HOMEPAGE BANNERS (Hero Carousel)
+  - name: "banners"
+    label: "Homepage Banners"
+    label_singular: "Homepage Banner"
+    description: "Add, edit, reorder, schedule, or disable the main hero banner slides at the top of the homepage."
+    folder: "src/content/banners"
+    format: "json"
+    extension: "json"
     create: true
+    delete: true
     slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} (Order: {{order}} | Enabled: {{enabled}})"
+    sortable_fields: ["order", "title", "enabled"]
+    fields:
+      - { label: "Heading", name: "title", widget: "string" }
+      - { label: "Subtitle / Description", name: "subtitle", widget: "text", required: false }
+      - { label: "Top Badge Text", name: "badge", widget: "string", required: false, default: "100% Handpicked Water Lily Seeds", hint: "Small pill label shown above the banner heading. Leave blank to hide." }
+      - { label: "Desktop Banner Image", name: "image", widget: "image", hint: "Wide landscape image recommended (e.g. 16:9 or 3:1)." }
+      - { label: "Mobile Banner Image (Optional)", name: "mobileImage", widget: "image", required: false, hint: "Optional image shown on mobile screens (< 640px). Uses Desktop image if blank." }
+      - { label: "Fallback Image (Optional)", name: "fallback", widget: "image", required: false, hint: "Optional backup image if the main image fails to load." }
+      - { label: "Primary Button Text", name: "buttonText", widget: "string", required: false, default: "Explore Flavors", hint: "Leave blank to hide primary button." }
+      - { label: "Primary Button URL", name: "buttonUrl", widget: "string", required: false, default: "/products", hint: "Page path (e.g. /products) or full link (https://...)." }
+      - { label: "Secondary Button Text", name: "secondaryButtonText", widget: "string", required: false, default: "Bulk Order", hint: "Leave blank to hide secondary button." }
+      - { label: "Secondary Button URL", name: "secondaryButtonUrl", widget: "string", required: false, default: "https://forms.gle/g3eT2JWHq4oSV5EZ6" }
+      - { label: "Enabled", name: "enabled", widget: "boolean", default: true, hint: "Turn off to hide this banner slide from the website." }
+      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, hint: "Lower numbers appear first." }
+      - { label: "Start Date (Optional)", name: "startDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false, hint: "Optional date when this banner starts showing." }
+      - { label: "End Date (Optional)", name: "endDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false, hint: "Optional date after which this banner automatically hides." }
+
+  # 2. SECONDARY BANNERS (Study Buddy & Promotional Slider)
+  - name: "secondary_banners"
+    label: "Secondary Banners"
+    label_singular: "Secondary Banner"
+    description: "Manage the promotional & lifestyle banner carousel shown below the Facts section on the homepage."
+    folder: "src/content/secondary-banners"
+    format: "json"
+    extension: "json"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} (Order: {{order}} | Enabled: {{enabled}})"
+    sortable_fields: ["order", "title", "enabled"]
+    fields:
+      - { label: "Heading", name: "title", widget: "string" }
+      - { label: "Short Description", name: "subtitle", widget: "text", required: false }
+      - { label: "Desktop Banner Image", name: "image", widget: "image", hint: "Wide landscape promotional image." }
+      - { label: "Mobile Banner Image (Optional)", name: "mobileImage", widget: "image", required: false }
+      - { label: "Optional Button Text", name: "buttonText", widget: "string", required: false, hint: "Shown only if a Button URL is provided." }
+      - { label: "Optional Button URL", name: "buttonUrl", widget: "string", required: false, hint: "e.g. /products or https://..." }
+      - { label: "Enabled", name: "enabled", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, hint: "Lower numbers appear first." }
+      - { label: "Start Date (Optional)", name: "startDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
+      - { label: "End Date (Optional)", name: "endDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
+
+  # 3. HOMEPAGE SECTIONS & PROMOTIONS
+  - name: "homepage"
+    label: "Homepage Sections"
+    description: "Edit headings, descriptions, images, video, promotional strip, and section visibility on the homepage."
+    files:
+      - label: "Homepage Content & Visibility"
+        name: "homepage_content"
+        file: "src/content/pages/homepage.json"
+        format: "json"
+        fields:
+          - label: "Promotional Announcement Banner"
+            name: "promoBanner"
+            widget: "object"
+            collapsed: true
+            hint: "Optional announcement bar for seasonal offers or launches."
+            fields:
+              - { label: "Enable Promotional Banner", name: "enabled", widget: "boolean", default: false }
+              - { label: "Badge Label", name: "badge", widget: "string", required: false, default: "Special Offer" }
+              - { label: "Announcement Text", name: "text", widget: "string", required: false }
+              - { label: "Button Text", name: "buttonText", widget: "string", required: false }
+              - { label: "Button URL", name: "buttonUrl", widget: "string", required: false }
+              - { label: "Start Date (Optional)", name: "startDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
+              - { label: "End Date (Optional)", name: "endDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "", required: false }
+          - label: "What's New / Updates Section"
+            name: "updatesSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section (when published updates exist)", name: "visible", widget: "boolean", default: true }
+              - { label: "Badge Text", name: "badge", widget: "string", default: "Latest News & Offers" }
+              - { label: "Heading", name: "heading", widget: "string", default: "What's New at Juplu" }
+              - { label: "Subtitle", name: "subtitle", widget: "text", default: "Discover our latest products, announcements and updates." }
+          - label: "Featured Products Section"
+            name: "productsSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Badge Text", name: "badge", widget: "string", default: "Signature Flavors" }
+              - { label: "Heading", name: "heading", widget: "string", default: "Our Products" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Catalog Button Text", name: "buttonText", widget: "string", default: "View Full Flavor Catalog" }
+              - { label: "Catalog Button URL", name: "buttonUrl", widget: "string", default: "/products" }
+          - label: "Facts & Quality Section"
+            name: "factsSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Badge Text", name: "badge", widget: "string", default: "Pure & Wholesome Goodness" }
+              - { label: "Heading", name: "heading", widget: "string", default: "We Always Choose Best For You" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - label: "Fact Cards"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "ID (short key)", name: "id", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Description", name: "description", widget: "text", required: false }
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true }
+          - label: "Secondary Banner Carousel Section"
+            name: "secondaryBannerSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Secondary Banner Carousel", name: "visible", widget: "boolean", default: true }
+          - label: "GIF / Healthy Choice Section"
+            name: "gifSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "GIF / Image", name: "image", widget: "image" }
+              - { label: "Image Alt Text", name: "imageAlt", widget: "string", required: false }
+          - label: "Video Section"
+            name: "videoSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Badge Text", name: "badge", widget: "string", default: "Watch Juplu In Action" }
+              - { label: "Heading", name: "heading", widget: "string", default: "Discover The Juplu Difference" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "YouTube URL or Video ID", name: "youtubeUrlOrId", widget: "string", hint: "Paste a YouTube link (https://youtu.be/...) or Video ID (e.g. 2IS-Ui7yWfM)." }
+          - label: "Homepage Contact Section"
+            name: "contactSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string", default: "Get in Touch with Juplu" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+
+  # 4. WEBSITE UPDATES
+  - name: "updates"
+    label: "Website Updates"
+    label_singular: "Website Update"
+    description: "Create, edit, publish, or unpublish news, launches, and offers shown in the 'What's New at Juplu' section on the homepage."
+    folder: "src/content/updates"
+    format: "json"
+    extension: "json"
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} — {{category}} ({{date}}) [Published: {{published}}]"
+    sortable_fields: ["date", "title", "category", "published"]
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Subtitle", name: "subtitle", widget: "string", default: "Roasted Makhana" }
-      - { label: "Image", name: "image", widget: "image" }
-      - { label: "Short Description", name: "shortDescription", widget: "text" }
-      - { label: "Body", name: "body", widget: "markdown" }
-      - { label: "Benefits", name: "benefits", widget: "list", field: { label: "Benefit", widget: "string" } }
-      - { label: "Ingredients", name: "ingredients", widget: "string" }
-      - { label: "Nutritional Highlights", name: "nutritionalHighlights", widget: "list", field: { label: "Highlight", widget: "string" } }
-      - { label: "Featured", name: "featured", widget: "boolean", default: true }
+      - { label: "Short Description", name: "description", widget: "text", hint: "Brief 1-3 sentence summary displayed on the update card." }
+      - { label: "Featured Image", name: "image", widget: "image", required: false, hint: "Optional image for the update card (landscape 16:9 recommended)." }
+      - { label: "Publication Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Category", name: "category", widget: "select", options: ["New Product", "Announcement", "Offers", "General Updates"], default: "Announcement" }
+      - { label: "Optional Button Text", name: "buttonText", widget: "string", required: false, default: "Learn More", hint: "Shown only when a destination URL is provided below." }
+      - { label: "Optional Destination URL", name: "buttonUrl", widget: "string", required: false, hint: "Optional link (e.g. /products or https://...). Leave empty to hide the button." }
+      - { label: "Published", name: "published", widget: "boolean", default: true, hint: "Turn off to keep as a draft (never shown publicly on the website)." }
 
+  # 5. PRODUCTS
+  - name: "products"
+    label: "Products"
+    label_singular: "Product"
+    description: "Manage Juplu roasted makhana products shown on the Home and Products pages."
+    folder: "src/content/products"
+    format: "json"
+    extension: "json"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} — {{subtitle}} (Order: {{order}})"
+    sortable_fields: ["order", "title", "featured"]
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "Subtitle", name: "subtitle", widget: "string", default: "Roasted Makhana" }
+      - { label: "Product Image", name: "image", widget: "image", hint: "Square product image recommended." }
+      - { label: "Fallback Image", name: "fallbackImage", widget: "image", required: false, hint: "Optional fallback image if primary image fails to load." }
+      - { label: "Badge", name: "badge", widget: "string", required: false, hint: "Optional tag such as 'Bestseller' or 'Classic Favorite'." }
+      - { label: "Flavor Profile", name: "flavorProfile", widget: "string", hint: "Short taste note (e.g. Fiery, tangy & aromatic spice blend)." }
+      - { label: "Short Description", name: "shortDescription", widget: "text", hint: "Summary displayed on the product card." }
+      - { label: "Full Description", name: "body", widget: "text", hint: "Detailed description displayed in the Full Details popup." }
+      - { label: "Benefits", name: "benefits", widget: "list", required: false, field: { label: "Benefit", name: "benefit", widget: "string" } }
+      - { label: "Nutritional Highlights", name: "nutritionalHighlights", widget: "list", required: false, field: { label: "Highlight", name: "highlight", widget: "string" } }
+      - { label: "Ingredients", name: "ingredients", widget: "text", required: false }
+      - { label: "Pack Sizes / Net Weight", name: "netWeight", widget: "string", required: false, hint: "e.g. 70g / 150g" }
+      - { label: "Show on Homepage", name: "featured", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, required: false, hint: "Lower numbers appear first." }
+
+  # 6. TEAM MEMBERS
   - name: "team"
     label: "Team Members"
+    label_singular: "Team Member"
+    description: "Manage team member profiles shown on the About page."
     folder: "src/content/team"
+    format: "json"
+    extension: "json"
     create: true
+    delete: true
     slug: "{{slug}}"
+    identifier_field: "name"
+    summary: "{{name}} — {{role}} (Order: {{order}})"
+    sortable_fields: ["order", "name", "role"]
     fields:
       - { label: "Name", name: "name", widget: "string" }
       - { label: "Role", name: "role", widget: "string" }
-      - { label: "Image", name: "image", widget: "image" }
-      - { label: "Bio", name: "bio", widget: "string", required: false }
+      - { label: "Photo", name: "image", widget: "image", hint: "Square portrait photo recommended." }
+      - { label: "Bio", name: "bio", widget: "text", required: false }
+      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, required: false, hint: "Lower numbers appear first." }
 
+  # 7. ABOUT US PAGE
+  - name: "about"
+    label: "About Us Page"
+    description: "Edit the About Us story, mission quote, core values, team heading, and partnership call-to-action."
+    files:
+      - label: "About Us Content"
+        name: "about_page"
+        file: "src/content/pages/about.json"
+        format: "json"
+        fields:
+          - { label: "Top Badge Text", name: "badge", widget: "string", default: "Our Mission & Heritage" }
+          - { label: "Page Heading", name: "heading", widget: "string", default: "About Juplu" }
+          - { label: "Brand Quote / Tagline", name: "quote", widget: "string" }
+          - { label: "Story Section Heading", name: "storyHeading", widget: "string", default: "Our Journey & Passion" }
+          - { label: "Story Content", name: "storyBody", widget: "markdown", hint: "Edit paragraphs about Juplu's story, mission, and vision." }
+          - { label: "Optional Story Image", name: "storyImage", widget: "image", required: false, hint: "Optional photo displayed inside the About Story card." }
+          - label: "Core Value Highlights"
+            name: "values"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string" }
+              - { label: "Icon", name: "icon", widget: "select", options: ["Heart", "Award", "Users", "Sparkles", "ShieldCheck"], default: "Heart" }
+          - label: "Team Showcase Header"
+            name: "teamSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Team Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Badge Text", name: "badge", widget: "string", default: "The Minds Behind Juplu" }
+              - { label: "Heading", name: "heading", widget: "string", default: "Team Showcase" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - label: "Bottom Call-To-Action Box"
+            name: "ctaSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show CTA Box", name: "visible", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Primary Button Text", name: "primaryButtonText", widget: "string" }
+              - { label: "Primary Button URL", name: "primaryButtonUrl", widget: "string" }
+              - { label: "Secondary WhatsApp Button Text", name: "secondaryButtonText", widget: "string", default: "Chat on WhatsApp" }
+
+  # 8. CONTACT & FOOTER SETTINGS
+  - name: "contact_footer"
+    label: "Contact & Footer"
+    description: "Manage brand logo, phone number, WhatsApp link, email, business address, social links, and footer text."
+    files:
+      - label: "Global Contact, Social & Footer Info"
+        name: "site_settings"
+        file: "src/content/settings/site.json"
+        format: "json"
+        fields:
+          - { label: "Brand Name", name: "name", widget: "string", default: "Juplu" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Brand Logo", name: "logo", widget: "image" }
+          - { label: "Business Email", name: "email", widget: "string" }
+          - { label: "Phone Number (Raw)", name: "phone", widget: "string", hint: "e.g. +91-9341460719" }
+          - { label: "Phone Number (Display)", name: "phoneFormatted", widget: "string", hint: "e.g. +91 93414 60719" }
+          - { label: "WhatsApp Link", name: "whatsappUrl", widget: "string", hint: "Full https://api.whatsapp.com/send?phone=... URL" }
+          - { label: "Floating WhatsApp Label", name: "whatsappButtonLabel", widget: "string", default: "WhatsApp Us" }
+          - { label: "Bulk Order Form URL", name: "bulkOrderUrl", widget: "string" }
+          - { label: "Business Address (Optional)", name: "address", widget: "text", required: false, hint: "Displayed on Contact page and Footer when filled." }
+          - { label: "Working Hours", name: "workingHours", widget: "string", default: "Monday – Saturday: 9:00 AM – 7:00 PM IST" }
+          - label: "Social Media Links"
+            name: "social"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+              - { label: "Twitter / X URL", name: "twitter", widget: "string", required: false }
+              - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "YouTube URL", name: "youtube", widget: "string", required: false }
+          - label: "Footer Copy"
+            name: "footer"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Brand Summary", name: "description", widget: "text" }
+              - { label: "Footer Highlight Badge", name: "badgeText", widget: "string", required: false }
+              - { label: "Quick Links Heading", name: "quickLinksTitle", widget: "string", default: "Quick Links" }
+              - { label: "Explore Heading", name: "exploreTitle", widget: "string", default: "Explore Juplu" }
+              - { label: "Connect Heading", name: "connectTitle", widget: "string", default: "Connect With Us" }
+              - { label: "Connect Subtitle", name: "connectDescription", widget: "text" }
+              - { label: "Copyright Line (Year is added automatically)", name: "copyrightText", widget: "string", default: "Juplu Group. All rights reserved." }
+
+  # 9. OTHER WEBSITE PAGES
+  - name: "other_pages"
+    label: "Other Pages"
+    description: "Edit content on the Products page, Contact page, Privacy Policy, and Terms & Conditions."
+    files:
+      - label: "Products Page"
+        name: "products_page"
+        file: "src/content/pages/products-page.json"
+        format: "json"
+        fields:
+          - { label: "Top Badge", name: "badge", widget: "string" }
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - label: "Why Choose Juplu Section"
+            name: "whyChooseSection"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Section", name: "visible", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - label: "Benefit Cards"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Icon", name: "icon", widget: "select", options: ["Zap", "Heart", "ShieldCheck", "Sparkles"], default: "Zap" }
+          - label: "Wholesale / Bulk Banner"
+            name: "wholesaleBanner"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Show Banner", name: "visible", widget: "boolean", default: true }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Button Text", name: "buttonText", widget: "string" }
+              - { label: "Button URL", name: "buttonUrl", widget: "string" }
+
+      - label: "Contact Page"
+        name: "contact_page"
+        file: "src/content/pages/contact-page.json"
+        format: "json"
+        fields:
+          - { label: "Top Badge", name: "badge", widget: "string" }
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Contact Info Card Heading", name: "infoHeading", widget: "string" }
+          - { label: "Contact Info Description", name: "infoDescription", widget: "text" }
+          - { label: "WhatsApp Sublabel", name: "whatsappSublabel", widget: "string" }
+          - { label: "Email Sublabel", name: "emailSublabel", widget: "string" }
+          - { label: "Bulk Orders Card Title", name: "bulkOrderTitle", widget: "string" }
+          - { label: "Bulk Orders Sublabel", name: "bulkOrderSublabel", widget: "string" }
+          - { label: "Working Hours Heading", name: "workingHoursLabel", widget: "string" }
+          - { label: "Form Heading", name: "formHeading", widget: "string" }
+          - { label: "Form Subtitle", name: "formSubtitle", widget: "text" }
+
+      - label: "Privacy Policy"
+        name: "privacy_policy"
+        file: "src/content/pages/privacy-policy.json"
+        format: "json"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Last Updated Label", name: "lastUpdated", widget: "string", required: false }
+          - { label: "Policy Content", name: "body", widget: "markdown" }
+
+      - label: "Terms & Conditions"
+        name: "terms_conditions"
+        file: "src/content/pages/terms-conditions.json"
+        format: "json"
+        fields:
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
+          - { label: "Terms Content", name: "body", widget: "markdown" }

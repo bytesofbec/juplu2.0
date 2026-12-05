@@ -1,0 +1,83 @@
+{
+  "promoBanner": {
+    "enabled": false,
+    "badge": "Special Offer",
+    "text": "Free bulk quotes on festive corporate hampers & store orders across India!",
+    "buttonText": "Inquire Now",
+    "buttonUrl": "/contact",
+    "startDate": "",
+    "endDate": ""
+  },
+  "updatesSection": {
+    "visible": true,
+    "badge": "Latest News & Offers",
+    "heading": "What's New at Juplu",
+    "subtitle": "Discover our latest products, announcements and updates."
+  },
+  "productsSection": {
+    "visible": true,
+    "badge": "Signature Flavors",
+    "heading": "Our Products",
+    "subtitle": "Handpicked water lily seeds (Makhana) roasted to crisp perfection and blended with authentic Indian aromatic spices.",
+    "buttonText": "View Full Flavor Catalog",
+    "buttonUrl": "/products"
+  },
+  "factsSection": {
+    "visible": true,
+    "badge": "Pure & Wholesome Goodness",
+    "heading": "We Always Choose Best For You",
+    "subtitle": "From the seed harvest to your doorstep, every single packet of Juplu satisfies the highest health, purity, and hygiene standards.",
+    "items": [
+      {
+        "id": "roasted",
+        "title": "ROASTED NOT FRIED",
+        "image": "/img/3926x1080facts-1.jpg",
+        "description": "Slow-roasted to lock in natural crunch without saturated cooking oils.",
+        "enabled": true
+      },
+      {
+        "id": "natural",
+        "title": "NO ARTIFICIAL COLORS & FLAVOURS",
+        "image": "/img/3926x1080facts-2.jpg",
+        "description": "100% honest kitchen spices and pure natural ingredients.",
+        "enabled": true
+      },
+      {
+        "id": "hygiene",
+        "title": "PACKED WITH HYGIENE",
+        "image": "/img/3926x1080facts-3.jpg",
+        "description": "Automated clean-room packaging ensuring freshness and safety.",
+        "enabled": true
+      },
+      {
+        "id": "cholesterol",
+        "title": "FAT FREE ZERO CHOLESTEROL",
+        "image": "/img/3926x1080facts-4.jpg",
+        "description": "Heart-healthy nutrition so you can indulge anytime guilt-free.",
+        "enabled": true
+      }
+    ]
+  },
+  "secondaryBannerSection": {
+    "visible": true
+  },
+  "gifSection": {
+    "visible": true,
+    "heading": "Say NO To Unhealthy Deep-Fried Junk",
+    "subtitle": "Switch to smart snacking with zero guilty conscience. Juplu brings pure taste and genuine nourishment.",
+    "image": "/img/NO.gif",
+    "imageAlt": "Say NO to junk - Juplu Healthy Snacking"
+  },
+  "videoSection": {
+    "visible": true,
+    "badge": "Watch Juplu In Action",
+    "heading": "Discover The Juplu Difference",
+    "subtitle": "See how our premium Makhana is harvested, roasted, and perfected for crunch lovers.",
+    "youtubeUrlOrId": "2IS-Ui7yWfM"
+  },
+  "contactSection": {
+    "visible": true,
+    "heading": "Get in Touch with Juplu",
+    "subtitle": "Looking for retail stock, wholesale supply, or customized gift hampers? Reach out to us today."
+  }
+}

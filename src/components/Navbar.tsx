@@ -50,8 +50,8 @@ export const Navbar: React.FC = () => {
               className="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-juplu-cyan rounded-lg"
             >
               <img
-                src="/img/juplu.png"
-                alt="Juplu - Healthy Makhana Snacks"
+                src={SITE_INFO.logo}
+                alt={`${SITE_INFO.name} - ${SITE_INFO.tagline}`}
                 className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105"
               />
             </Link>
@@ -147,7 +147,7 @@ export const Navbar: React.FC = () => {
                 className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-green-600 text-white font-bold text-sm tracking-wide shadow-sm"
               >
                 <Phone className="w-4 h-4" />
-                Chat on WhatsApp (+91-9341460719)
+                Chat on WhatsApp ({SITE_INFO.phone})
               </a>
             </div>
           </div>

@@ -1,20 +1,30 @@
 import React from 'react';
-import { FACTS } from '../data/content';
+import { FACTS, HOMEPAGE_CONTENT } from '../data/content';
 
 export const FactsSection: React.FC = () => {
+  const { visible, badge, heading, subtitle } = HOMEPAGE_CONTENT.factsSection;
+
+  if (!visible || FACTS.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-20 bg-white border-y border-sky-100" id="services">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-3xl mx-auto mb-14">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-100 mb-3">
-            Pure & Wholesome Goodness
-          </span>
+          {badge && (
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider text-sky-700 bg-sky-100 mb-3">
+              {badge}
+            </span>
+          )}
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-            We Always Choose Best For You
+            {heading}
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-gray-600">
-            From the seed harvest to your doorstep, every single packet of Juplu satisfies the highest health, purity, and hygiene standards.
-          </p>
+          {subtitle && (
+            <p className="mt-3 text-base sm:text-lg text-gray-600">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -45,4 +55,3 @@ export const FactsSection: React.FC = () => {
     </section>
   );
 };
-

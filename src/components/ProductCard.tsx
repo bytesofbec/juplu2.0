@@ -47,31 +47,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) =
           </p>
 
           {/* Quick Nutritional Badges */}
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {product.nutritionalHighlights.map((tag, i) => (
-              <span
-                key={i}
-                className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-100"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {product.nutritionalHighlights.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {product.nutritionalHighlights.map((tag, i) => (
+                <span
+                  key={i}
+                  className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-100"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* Collapsible Section (matching the original template behavior) */}
           {isExpanded && (
             <div className="pt-3 border-t border-gray-100 space-y-3 text-xs sm:text-sm text-gray-600 animate-fadeIn">
-              <p className="font-semibold text-gray-800">
-                Flavor Profile: <span className="font-normal">{product.flavorProfile}</span>
-              </p>
-              <div>
-                <p className="font-bold text-gray-900 mb-1.5">Key Health Benefits:</p>
-                <ul className="list-disc pl-4 space-y-1 text-gray-600">
-                  {product.benefits.slice(0, 4).map((b, idx) => (
-                    <li key={idx}>{b}</li>
-                  ))}
-                </ul>
-              </div>
+              {product.flavorProfile && (
+                <p className="font-semibold text-gray-800">
+                  Flavor Profile: <span className="font-normal">{product.flavorProfile}</span>
+                </p>
+              )}
+              {product.benefits.length > 0 && (
+                <div>
+                  <p className="font-bold text-gray-900 mb-1.5">Key Health Benefits:</p>
+                  <ul className="list-disc pl-4 space-y-1 text-gray-600">
+                    {product.benefits.slice(0, 4).map((b, idx) => (
+                      <li key={idx}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
         </div>

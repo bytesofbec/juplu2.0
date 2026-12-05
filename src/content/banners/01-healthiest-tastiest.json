@@ -1,0 +1,16 @@
+{
+  "title": "The Healthiest, Tastiest Snack",
+  "subtitle": "Handpicked Makhana roasted with aromatic Indian spices",
+  "badge": "100% Handpicked Water Lily Seeds",
+  "image": "/img/banner16000x4000.jpg",
+  "mobileImage": "",
+  "fallback": "/img/1st-banner.jpg",
+  "buttonText": "Explore Flavors",
+  "buttonUrl": "/products",
+  "secondaryButtonText": "Bulk Order",
+  "secondaryButtonUrl": "https://forms.gle/g3eT2JWHq4oSV5EZ6",
+  "enabled": true,
+  "order": 1,
+  "startDate": "",
+  "endDate": ""
+}

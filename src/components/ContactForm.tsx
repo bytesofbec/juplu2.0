@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { SITE_INFO } from '../data/content';
 
 interface ContactFormProps {
   compact?: boolean;
@@ -62,7 +63,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         });
       } else {
         // Fallback for local development or static previews: Formsubmit
-        const fallbackRes = await fetch('https://formsubmit.co/ajax/juplu.business@gmail.com', {
+        const fallbackRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE_INFO.email)}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -108,7 +109,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
           <h4 className="text-xl font-black text-gray-900">Thank You! Your Message is Sent.</h4>
           <p className="text-sm text-gray-600 max-w-md mx-auto">
-            Our team has received your message and will get back to you shortly. You can also reach us immediately on WhatsApp (+91-9341460719).
+            Our team has received your message and will get back to you shortly. You can also reach us immediately on WhatsApp ({SITE_INFO.phone}).
           </p>
           <button
             type="button"

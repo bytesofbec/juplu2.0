@@ -1,0 +1,28 @@
+{
+  "title": "Mirch Masala",
+  "subtitle": "Roasted Makhana (Spicy Indian Blend)",
+  "image": "/img/p23072x3072.jpg",
+  "fallbackImage": "/img/p_3072x3072_OyC6DP0.jpg",
+  "badge": "Bestseller",
+  "flavorProfile": "Fiery, tangy & aromatic traditional Indian spice blend",
+  "shortDescription": "Makhana (foxnuts or lotus seeds) are a healthy, nutrient & antioxidant-packed alternative to chips & popcorn. Roasted to perfection with an aromatic spicy crunch.",
+  "body": "Mirch Masala Makhana is a healthy, spicy flavored snack made from handpicked water lily seeds (foxnuts). Loaded with natural nutrients, protein, calcium, and iron, it makes the perfect anytime munchy for both children and adults. We have combined centuries-old superfood benefits with authentic Indian aromatic spices to bring you an irresistible savory crunch without guilt.",
+  "benefits": [
+    "Rich in anti-aging enzyme that helps repair damaged proteins",
+    "Low in calories — ideal super-snack for healthy weight management",
+    "Low Glycemic Index (GI), making it a smart snack for diabetics",
+    "High magnesium and low sodium content helps regulate blood pressure & heart health",
+    "Good source of natural calcium, potassium, phosphorus & zinc",
+    "Zero cholesterol & trans-fat free"
+  ],
+  "nutritionalHighlights": [
+    "High Dietary Fiber",
+    "Rich in Plant Protein",
+    "Naturally Gluten Free",
+    "No Artificial Flavours"
+  ],
+  "ingredients": "Makhana (Fox Nuts / Water Lily Seeds), Edible Vegetable Oil, Red Chilli Powder, Black Salt, Cumin Powder, Dry Mango Powder, Coriander Powder, Spices & Condiments.",
+  "netWeight": "70g / 150g",
+  "featured": true,
+  "order": 1
+}

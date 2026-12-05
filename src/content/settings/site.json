@@ -1,0 +1,29 @@
+{
+  "name": "Juplu",
+  "tagline": "Healthy & Nutrient-Rich Roasted Makhana Snacks",
+  "logo": "/img/juplu.png",
+  "email": "juplu.business@gmail.com",
+  "phone": "+91-9341460719",
+  "phoneFormatted": "+91 93414 60719",
+  "whatsappUrl": "https://api.whatsapp.com/send?phone=919341460719&text=Hello%20Juplu%20Team!%20I%20would%20like%20to%20know%20more%20about%20your%20products.",
+  "whatsappButtonLabel": "WhatsApp Us",
+  "bulkOrderUrl": "https://forms.gle/g3eT2JWHq4oSV5EZ6",
+  "address": "",
+  "workingHours": "Monday – Saturday: 9:00 AM – 7:00 PM IST",
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=100065682000551",
+    "twitter": "https://twitter.com/Jupluofficial?s=09",
+    "linkedin": "https://www.linkedin.com/in/juplugroup/",
+    "instagram": "https://instagram.com/jupluofficial?utm_medium=copy_link",
+    "youtube": "https://www.youtube.com/channel/UCZ_NaOav-amjDtfXTOjmrHw"
+  },
+  "footer": {
+    "description": "Juplu crafts premium roasted Makhana (foxnuts) blended with aromatic Indian spices. Nutrient-dense, roasted not fried, and packed with love for healthy snacking anytime.",
+    "badgeText": "100% Roasted Not Fried • Zero Cholesterol",
+    "quickLinksTitle": "Quick Links",
+    "exploreTitle": "Explore Juplu",
+    "connectTitle": "Connect With Us",
+    "connectDescription": "Follow our journey on social media for daily wellness tips, snack pairings, and product launches.",
+    "copyrightText": "Juplu Group. All rights reserved."
+  }
+}

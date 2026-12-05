@@ -1,0 +1,16 @@
+{
+  "title": "Crunch into Wellness",
+  "subtitle": "Available in Mirch Masala & Salt and Pepper flavors",
+  "badge": "100% Handpicked Water Lily Seeds",
+  "image": "/img/1st-banner.jpg",
+  "mobileImage": "",
+  "fallback": "/img/banner16000x4000.jpg",
+  "buttonText": "Explore Flavors",
+  "buttonUrl": "/products",
+  "secondaryButtonText": "Bulk Order",
+  "secondaryButtonUrl": "https://forms.gle/g3eT2JWHq4oSV5EZ6",
+  "enabled": true,
+  "order": 3,
+  "startDate": "",
+  "endDate": ""
+}

@@ -1,0 +1,39 @@
+{
+  "badge": "Our Mission & Heritage",
+  "heading": "About Juplu",
+  "quote": "\"The healthiest, tastiest brings wow in your mind, so, take a taste.\"",
+  "storyHeading": "Our Journey & Passion",
+  "storyBody": "**Juplu Group** has been founded with a dedicated objective: to provide healthy, nutrient-rich snacks for all age groups, taking every effort to create a brilliant harmony of taste and well-being.\n\nJuplu is a delicious and nutritious snack crafted from the seeds of water lily plants, traditionally known across India and the globe as **Makhana (Foxnuts)**. Handpicked by our experienced harvesters, only the plumpest and cleanest seeds make their way into our roasting facility.\n\nMakhana has been consumed for centuries across India as an Ayurvedic superfood. At Juplu, we celebrate this ancient heritage with a contemporary twist—infusing aromatic Indian spices and slow roasting them to achieve an airy, irresistible crunch.\n\nIt is time to replace oily chips and fried snacks with a lighter, crispier, and tastier bite.",
+  "storyImage": "",
+  "values": [
+    {
+      "title": "Nutrient Rich",
+      "subtitle": "High plant protein & minerals",
+      "icon": "Heart"
+    },
+    {
+      "title": "Slow-Roasted",
+      "subtitle": "Never fried, zero trans-fat",
+      "icon": "Award"
+    },
+    {
+      "title": "For All Ages",
+      "subtitle": "Loved by kids & elders alike",
+      "icon": "Users"
+    }
+  ],
+  "teamSection": {
+    "visible": true,
+    "badge": "The Minds Behind Juplu",
+    "heading": "Team Showcase",
+    "subtitle": "Meet our passionate team of administrators, product innovators, designers, and creators."
+  },
+  "ctaSection": {
+    "visible": true,
+    "heading": "Ready to Partner or Order in Bulk?",
+    "description": "We partner with corporate offices, schools, supermarkets, cafes, and health outlets across India.",
+    "primaryButtonText": "Fill Bulk Order Form",
+    "primaryButtonUrl": "https://forms.gle/g3eT2JWHq4oSV5EZ6",
+    "secondaryButtonText": "Chat on WhatsApp"
+  }
+}

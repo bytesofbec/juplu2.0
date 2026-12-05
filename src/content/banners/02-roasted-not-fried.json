@@ -1,0 +1,16 @@
+{
+  "title": "Roasted Not Fried",
+  "subtitle": "Zero cholesterol, high protein, and nutrient-dense foxnuts",
+  "badge": "100% Handpicked Water Lily Seeds",
+  "image": "/img/6000x4000b2.jpg",
+  "mobileImage": "",
+  "fallback": "/img/1st-banner.jpg",
+  "buttonText": "Explore Flavors",
+  "buttonUrl": "/products",
+  "secondaryButtonText": "Bulk Order",
+  "secondaryButtonUrl": "https://forms.gle/g3eT2JWHq4oSV5EZ6",
+  "enabled": true,
+  "order": 2,
+  "startDate": "",
+  "endDate": ""
+}

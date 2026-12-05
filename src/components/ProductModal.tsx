@@ -54,13 +54,17 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
               />
             </div>
             <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-2 text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-100">
-                <Flame className="w-4 h-4 text-amber-600" />
-                <span className="font-semibold">{product.flavorProfile}</span>
-              </div>
-              <p className="text-gray-600 leading-relaxed">
-                {product.description}
-              </p>
+              {product.flavorProfile && (
+                <div className="flex items-center gap-2 text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-100">
+                  <Flame className="w-4 h-4 text-amber-600" />
+                  <span className="font-semibold">{product.flavorProfile}</span>
+                </div>
+              )}
+              {(product.description || product.shortDescription) && (
+                <p className="text-gray-600 leading-relaxed">
+                  {product.description || product.shortDescription}
+                </p>
+              )}
               {product.netWeight && (
                 <p className="text-xs text-gray-500 font-semibold">
                   Pack Sizes Available: <span className="text-gray-800">{product.netWeight}</span>
@@ -70,31 +74,35 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
           </div>
 
           {/* Health Benefits */}
-          <div>
-            <h4 className="text-base font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <HeartHandshake className="w-5 h-5 text-juplu-cyan" />
-              Key Health Benefits
-            </h4>
-            <div className="grid grid-cols-1 gap-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
-              {product.benefits.map((benefit, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                  <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <span>{benefit}</span>
-                </div>
-              ))}
+          {product.benefits.length > 0 && (
+            <div>
+              <h4 className="text-base font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-2 mb-3">
+                <HeartHandshake className="w-5 h-5 text-juplu-cyan" />
+                Key Health Benefits
+              </h4>
+              <div className="grid grid-cols-1 gap-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+                {product.benefits.map((benefit, i) => (
+                  <div key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
+                    <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                    <span>{benefit}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Ingredients */}
-          <div>
-            <h4 className="text-base font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-2 mb-2">
-              <Shield className="w-5 h-5 text-juplu-cyan" />
-              Ingredients
-            </h4>
-            <p className="text-sm text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200 leading-relaxed">
-              {product.ingredients}
-            </p>
-          </div>
+          {product.ingredients && (
+            <div>
+              <h4 className="text-base font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-2 mb-2">
+                <Shield className="w-5 h-5 text-juplu-cyan" />
+                Ingredients
+              </h4>
+              <p className="text-sm text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200 leading-relaxed">
+                {product.ingredients}
+              </p>
+            </div>
+          )}
 
           {/* CTAs */}
           <div className="pt-2 flex flex-col sm:flex-row gap-3">

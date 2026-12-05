@@ -1,0 +1,28 @@
+{
+  "title": "Salt & Pepper",
+  "subtitle": "Roasted Makhana (Classic Herb & Cracked Peppercorn)",
+  "image": "/img/p3072x3072.jpg",
+  "fallbackImage": "/img/p2_3072x3072_jYUr3YW.jpg",
+  "badge": "Classic Favorite",
+  "flavorProfile": "Crisp cracked black pepper with Himalayan rock salt",
+  "shortDescription": "Slow-roasted crispy foxnuts seasoned with freshly cracked black peppercorns and refined rock salt. A clean, subtle, yet addictive everyday crunch.",
+  "body": "Salt & Pepper Makhana is a delightfully light, savory snack crafted from top-grade lotus seeds. Lightly tossed in premium oil and dusted with Himalayan rock salt and coarsely ground black pepper, each bite offers an airy, delicate crunch that satisfies mid-meal cravings while nourishing your body.",
+  "benefits": [
+    "Black pepper piperine aids digestion and nutrient absorption",
+    "Packed with natural plant protein, magnesium, and dietary fiber",
+    "Low calorie density makes it a guilt-free movie or study companion",
+    "Recommended for weight watchers and heart-conscious individuals",
+    "Low sodium profile with balancing minerals",
+    "Free from artificial colors and synthetic preservatives"
+  ],
+  "nutritionalHighlights": [
+    "High Plant Protein",
+    "Zero Trans Fat",
+    "Digestive Friendly",
+    "100% Vegetarian"
+  ],
+  "ingredients": "Makhana (Fox Nuts / Water Lily Seeds), Edible Vegetable Oil, Black Pepper Powder, Himalayan Pink Salt, Rock Salt.",
+  "netWeight": "70g / 150g",
+  "featured": true,
+  "order": 2
+}

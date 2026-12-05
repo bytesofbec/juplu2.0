@@ -1,0 +1,34 @@
+{
+  "badge": "100% Natural & Nutrient Packed",
+  "heading": "Our Roasted Makhana Range",
+  "subtitle": "Discover our crunchy super-snacks made from handpicked water lily seeds, slow roasted to perfection and dusted with aromatic spice blends.",
+  "whyChooseSection": {
+    "visible": true,
+    "heading": "Why Choose Juplu Makhana Over Traditional Snacks?",
+    "subtitle": "A nutritional comparison of how our slow-roasted foxnuts elevate your everyday diet.",
+    "cards": [
+      {
+        "title": "High Energy & Protein",
+        "description": "Contains essential plant protein and slow-burning complex carbs to fuel workouts, study sessions, and workdays.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Heart & Blood Sugar Friendly",
+        "description": "Low Glycemic Index (GI), high potassium & magnesium, and low sodium support cardiovascular health.",
+        "icon": "Heart"
+      },
+      {
+        "title": "100% Anti-Aging Enzymes",
+        "description": "Naturally rich in flavonoids like kaempferol and anti-aging enzymes that help repair cell tissues.",
+        "icon": "ShieldCheck"
+      }
+    ]
+  },
+  "wholesaleBanner": {
+    "visible": true,
+    "heading": "Distribute or Stock Juplu in Your Store?",
+    "description": "We offer attractive wholesale margins, reliable supply consistency, and custom retailer displays.",
+    "buttonText": "Bulk Inquiry Form",
+    "buttonUrl": "https://forms.gle/g3eT2JWHq4oSV5EZ6"
+  }
+}

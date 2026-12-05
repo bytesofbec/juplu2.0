@@ -161,7 +161,7 @@ export const App: React.FC = () => {
           aria-label="Chat with Juplu on WhatsApp"
         >
           <MessageCircle className="w-5 h-5 fill-current" />
-          <span className="hidden sm:inline font-semibold">WhatsApp Us</span>
+          <span className="hidden sm:inline font-semibold">{SITE_INFO.whatsappButtonLabel}</span>
         </a>
       </div>
     </Router>
