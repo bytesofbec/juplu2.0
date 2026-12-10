@@ -219,72 +219,7 @@ collections:
       - { label: "Show on Homepage", name: "featured", widget: "boolean", default: true }
       - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, required: false, hint: "Lower numbers appear first." }
 
-  # 6. TEAM MEMBERS
-  - name: "team"
-    label: "Team Members"
-    label_singular: "Team Member"
-    description: "Manage team member profiles shown on the About page."
-    folder: "src/content/team"
-    format: "json"
-    extension: "json"
-    create: true
-    delete: true
-    slug: "{{slug}}"
-    identifier_field: "name"
-    summary: "{{name}} — {{role}} (Order: {{order}})"
-    sortable_fields: ["order", "name", "role"]
-    fields:
-      - { label: "Name", name: "name", widget: "string" }
-      - { label: "Role", name: "role", widget: "string" }
-      - { label: "Photo", name: "image", widget: "image", hint: "Square portrait photo recommended." }
-      - { label: "Bio", name: "bio", widget: "text", required: false }
-      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, required: false, hint: "Lower numbers appear first." }
-
-  # 7. ABOUT US PAGE
-  - name: "about"
-    label: "About Us Page"
-    description: "Edit the About Us story, mission quote, core values, team heading, and partnership call-to-action."
-    files:
-      - label: "About Us Content"
-        name: "about_page"
-        file: "src/content/pages/about.json"
-        format: "json"
-        fields:
-          - { label: "Top Badge Text", name: "badge", widget: "string", default: "Our Mission & Heritage" }
-          - { label: "Page Heading", name: "heading", widget: "string", default: "About Juplu" }
-          - { label: "Brand Quote / Tagline", name: "quote", widget: "string" }
-          - { label: "Story Section Heading", name: "storyHeading", widget: "string", default: "Our Journey & Passion" }
-          - { label: "Story Content", name: "storyBody", widget: "markdown", hint: "Edit paragraphs about Juplu's story, mission, and vision." }
-          - { label: "Optional Story Image", name: "storyImage", widget: "image", required: false, hint: "Optional photo displayed inside the About Story card." }
-          - label: "Core Value Highlights"
-            name: "values"
-            widget: "list"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Subtitle", name: "subtitle", widget: "string" }
-              - { label: "Icon", name: "icon", widget: "select", options: ["Heart", "Award", "Users", "Sparkles", "ShieldCheck"], default: "Heart" }
-          - label: "Team Showcase Header"
-            name: "teamSection"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Show Team Section", name: "visible", widget: "boolean", default: true }
-              - { label: "Badge Text", name: "badge", widget: "string", default: "The Minds Behind Juplu" }
-              - { label: "Heading", name: "heading", widget: "string", default: "Team Showcase" }
-              - { label: "Subtitle", name: "subtitle", widget: "text" }
-          - label: "Bottom Call-To-Action Box"
-            name: "ctaSection"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Show CTA Box", name: "visible", widget: "boolean", default: true }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - { label: "Primary Button Text", name: "primaryButtonText", widget: "string" }
-              - { label: "Primary Button URL", name: "primaryButtonUrl", widget: "string" }
-              - { label: "Secondary WhatsApp Button Text", name: "secondaryButtonText", widget: "string", default: "Chat on WhatsApp" }
-
-  # 8. CONTACT & FOOTER SETTINGS
+  # 6. CONTACT & FOOTER SETTINGS
   - name: "contact_footer"
     label: "Contact & Footer"
     description: "Manage brand logo, phone number, WhatsApp link, email, business address, social links, and footer text."
@@ -328,10 +263,10 @@ collections:
               - { label: "Connect Subtitle", name: "connectDescription", widget: "text" }
               - { label: "Copyright Line (Year is added automatically)", name: "copyrightText", widget: "string", default: "Juplu Group. All rights reserved." }
 
-  # 9. OTHER WEBSITE PAGES
+  # 7. OTHER WEBSITE PAGES
   - name: "other_pages"
     label: "Other Pages"
-    description: "Edit content on the Products page, Contact page, Privacy Policy, and Terms & Conditions."
+    description: "Edit content on the Products page, Contact page, and Privacy Policy."
     files:
       - label: "Products Page"
         name: "products_page"
@@ -394,13 +329,3 @@ collections:
           - { label: "Page Heading", name: "heading", widget: "string" }
           - { label: "Last Updated Label", name: "lastUpdated", widget: "string", required: false }
           - { label: "Policy Content", name: "body", widget: "markdown" }
-
-      - label: "Terms & Conditions"
-        name: "terms_conditions"
-        file: "src/content/pages/terms-conditions.json"
-        format: "json"
-        fields:
-          - { label: "Badge", name: "badge", widget: "string" }
-          - { label: "Page Heading", name: "heading", widget: "string" }
-          - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
-          - { label: "Terms Content", name: "body", widget: "markdown" }
