@@ -233,6 +233,8 @@ export interface SiteSettings {
     linkedin: string;
     instagram: string;
     youtube: string;
+    googleProfile: string;
+    distributorForm: string;
   };
   footer: {
     description: string;

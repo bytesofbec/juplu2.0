@@ -312,7 +312,9 @@ export const SITE_INFO: SiteSettings = {
     twitter: rawSite.social?.twitter?.trim() || '',
     linkedin: rawSite.social?.linkedin?.trim() || '',
     instagram: rawSite.social?.instagram?.trim() || '',
-    youtube: rawSite.social?.youtube?.trim() || ''
+    youtube: rawSite.social?.youtube?.trim() || '',
+    googleProfile: rawSite.social?.googleProfile?.trim() || '',
+    distributorForm: rawSite.social?.distributorForm?.trim() || ''
   },
   footer: {
     description:

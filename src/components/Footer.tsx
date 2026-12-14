@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Phone, Mail, MapPin, ArrowUp, ShieldCheck, FileText, Lock } from 'lucide-react';
+import { ShoppingCart, Phone, Mail, MapPin, ArrowUp, ShieldCheck, FileText, Lock, ClipboardList } from 'lucide-react';
 import { SITE_INFO } from '../data/content';
 
 export const Footer: React.FC = () => {
@@ -13,7 +13,9 @@ export const Footer: React.FC = () => {
     SITE_INFO.social.twitter ||
     SITE_INFO.social.linkedin ||
     SITE_INFO.social.instagram ||
-    SITE_INFO.social.youtube;
+    SITE_INFO.social.youtube ||
+    SITE_INFO.social.googleProfile ||
+    SITE_INFO.social.distributorForm;
 
   return (
     <footer className="bg-juplu-dark text-gray-200 pt-16 pb-10 border-t-4 border-juplu-cyan relative">
@@ -205,6 +207,34 @@ export const Footer: React.FC = () => {
                     <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                       <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                     </svg>
+                  </a>
+                )}
+
+                {SITE_INFO.social.googleProfile && (
+                  <a
+                    href={SITE_INFO.social.googleProfile}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Google Business Profile"
+                    className="w-10 h-10 rounded-lg bg-gray-800 hover:bg-[#4285F4] text-white flex items-center justify-center transition-all hover:scale-110"
+                    aria-label="Juplu Google Business Profile"
+                  >
+                    <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                      <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+                    </svg>
+                  </a>
+                )}
+
+                {SITE_INFO.social.distributorForm && (
+                  <a
+                    href={SITE_INFO.social.distributorForm}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Distributor / Franchise Application Form"
+                    className="w-10 h-10 rounded-lg bg-gray-800 hover:bg-juplu-cyan text-white flex items-center justify-center transition-all hover:scale-110"
+                    aria-label="Distributor and Franchise Application Form"
+                  >
+                    <ClipboardList className="w-5 h-5" />
                   </a>
                 )}
               </div>
